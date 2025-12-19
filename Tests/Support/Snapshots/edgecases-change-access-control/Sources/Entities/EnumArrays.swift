@@ -8,12 +8,12 @@ struct EnumArrays: Codable {
     var justSymbol: JustSymbol?
     var arrayEnum: [ArrayEnumItem]?
 
-    enum JustSymbol: String, Codable, CaseIterable {
+    enum JustSymbol: String, Codable, CaseIterable, Sendable {
         case greaterThanOrEqualTo = ">="
         case dollar = "$"
     }
 
-    enum ArrayEnumItem: String, Codable, CaseIterable {
+    enum ArrayEnumItem: String, Codable, CaseIterable, Sendable {
         case fish
         case crab
     }

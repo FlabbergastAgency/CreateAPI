@@ -11,7 +11,7 @@ struct ContainerC: Codable {
         var `enum`: Enum
         var renameMe: String
 
-        enum Enum: String, Codable, CaseIterable {
+        enum Enum: String, Codable, CaseIterable, Sendable {
             case a
             case b
         }

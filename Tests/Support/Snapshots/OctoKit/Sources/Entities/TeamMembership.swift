@@ -16,13 +16,13 @@ public struct TeamMembership: Codable {
     /// The role of the user in the team.
     ///
     /// Example: "member"
-    public enum Role: String, Codable, CaseIterable {
+    public enum Role: String, Codable, CaseIterable, Sendable {
         case member
         case maintainer
     }
 
     /// The state of the user's membership in the team.
-    public enum State: String, Codable, CaseIterable {
+    public enum State: String, Codable, CaseIterable, Sendable {
         case active
         case pending
     }

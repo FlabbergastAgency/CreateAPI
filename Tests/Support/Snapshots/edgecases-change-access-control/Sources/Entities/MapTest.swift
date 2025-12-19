@@ -8,7 +8,7 @@ struct MapTest: Codable {
     var mapMapOfString: [String: [String: String]]?
     var mapOfEnumString: [String: MapOfEnumStringItem]?
 
-    enum MapOfEnumStringItem: String, Codable, CaseIterable {
+    enum MapOfEnumStringItem: String, Codable, CaseIterable, Sendable {
         case upper = "UPPER"
         case lower
     }

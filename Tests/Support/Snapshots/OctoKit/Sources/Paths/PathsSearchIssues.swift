@@ -61,7 +61,7 @@ extension Paths.Search {
             public var perPage: Int?
             public var page: Int?
 
-            public enum Sort: String, Codable, CaseIterable {
+            public enum Sort: String, Codable, CaseIterable, Sendable {
                 case comments
                 case reactions
                 case reactionsPlusOne = "reactions-+1"
@@ -75,7 +75,7 @@ extension Paths.Search {
                 case updated
             }
 
-            public enum Order: String, Codable, CaseIterable {
+            public enum Order: String, Codable, CaseIterable, Sendable {
                 case desc
                 case asc
             }

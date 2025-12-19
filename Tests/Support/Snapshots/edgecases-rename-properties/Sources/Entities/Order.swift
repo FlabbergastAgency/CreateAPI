@@ -14,7 +14,7 @@ public struct Order: Codable {
     public var isDone: Bool
 
     /// Order Status
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, Sendable {
         case placed
         case approved
         case delivered

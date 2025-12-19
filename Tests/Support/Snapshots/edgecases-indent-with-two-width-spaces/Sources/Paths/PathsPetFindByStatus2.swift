@@ -29,7 +29,7 @@ extension Paths.Pet {
       return encoder.items
     }
 
-    public enum Status: String, Codable, CaseIterable {
+    public enum Status: String, Codable, CaseIterable, Sendable {
       case available
       case pending
       case sold
