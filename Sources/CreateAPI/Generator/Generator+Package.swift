@@ -27,14 +27,14 @@ extension Generator {
             .joined(separator: ",\n")
 
         return """
-        // swift-tools-version:5.5
+        // swift-tools-version:\(options.package.swiftToolsVersion)
         // The swift-tools-version declares the minimum version of Swift required to build this package.
 
         import PackageDescription
 
         let package = Package(
             name: "\(name)",
-            platforms: [.iOS(.v13), .macCatalyst(.v13), .macOS(.v10_15), .watchOS(.v6), .tvOS(.v13)],
+            platforms: \(options.package.platforms),
             products: [
                 .library(name: "\(name)", targets: ["\(name)"]),
             ],
