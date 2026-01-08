@@ -60,6 +60,8 @@ Below you can find the complete documentation for all available options.
 - [commentOptions](#commentoptions)
 - [dataTypes](#datatypes)
 - [package](#package)
+  - [swiftToolsVersion](#packageswifttoolsversion)
+  - [platforms](#packageplatforms)
   - [dependencies](#packagedependencies)
 - [entities](#entities)
   - [defaultType](#entitiesdefaulttype)
@@ -731,6 +733,66 @@ entities:
 
 Options specifically related generated a Swift Package.
 
+
+## package.swiftToolsVersion
+
+**Type:** String<br />
+**Default:** `"5.5"`
+
+The swift-tools-version to use in the generated `Package.swift` manifest.
+
+This value is placed on the first line of the generated `Package.swift` file and declares the minimum version of Swift required to build the package.
+
+<details>
+<summary>Examples</summary>
+
+```yaml
+package:
+  swiftToolsVersion: "5.9"
+```
+
+```yaml
+package:
+  swiftToolsVersion: "6.0"
+```
+
+</details>
+
+<br/>
+
+## package.platforms
+
+**Type:** String<br />
+**Default:** `"[.iOS(.v13), .macCatalyst(.v13), .macOS(.v10_15), .watchOS(.v6), .tvOS(.v13)]"`
+
+The platforms declaration to use in the generated `Package.swift` manifest.
+
+This should be a valid Swift Package Manager platforms array literal. The value is inserted directly into the generated `Package.swift` file.
+
+<details>
+<summary>Examples</summary>
+
+**Minimum iOS 15 and macOS 12**
+```yaml
+package:
+  platforms: "[.iOS(.v15), .macOS(.v12)]"
+```
+
+**iOS 17+ only**
+```yaml
+package:
+  platforms: "[.iOS(.v17)]"
+```
+
+**All platforms with higher minimums**
+```yaml
+package:
+  platforms: "[.iOS(.v16), .macCatalyst(.v16), .macOS(.v13), .watchOS(.v9), .tvOS(.v16)]"
+```
+
+</details>
+
+<br/>
 
 ## package.dependencies
 

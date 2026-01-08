@@ -331,6 +331,12 @@ public struct ConfigOptions: ParsableConfiguration {
         /// ```
         /// </details>
         @Option public var dependencies: [PackageDeclaration] = []
+
+        /// The `swift-tools-version` for the generated Package.swift file
+        @Option public var swiftToolsVersion: String = "6.2"
+
+        /// The platforms declaration for the package
+        @Option public var platforms: String = "[.iOS(.v13), .macCatalyst(.v13), .macOS(.v10_15), .watchOS(.v6), .tvOS(.v13)]"
     }
 
     @Option public var entities: Entities
